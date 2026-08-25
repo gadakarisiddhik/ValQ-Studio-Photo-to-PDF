@@ -1,36 +1,45 @@
 @echo off
 setlocal enabledelayedexpansion
+title ValQ Studio - Photo to PDF
 
-title ValQ Studio - Photo to PDF (Offline App)
-
-echo ===================================================
-echo   ValQ Studio Photo to PDF - Offline Application
-echo ===================================================
-echo.
-echo Starting local application server...
+echo ============================================================
+echo   ValQ Studio - Photo to PDF
+echo   Starting local offline server...
+echo ============================================================
 echo.
 
-:: Check for Node.js
-where node >nul 2>nul
-if %ERRORLEVEL% equ 0 (
-    echo [OK] Node.js detected. Launching local static server...
-    start "" http://localhost:8080
-    node -e "const http = require('http'); const fs = require('fs'); const path = require('path'); const mime = {'.html':'text/html','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.json':'application/json'}; http.createServer((req,res)=>{ let reqPath = req.url.split('?')[0]; if(reqPath === '/') reqPath = '/index.html'; const filePath = path.join(__dirname, reqPath); fs.readFile(filePath, (err, data)=>{ if(err){ res.writeHead(404); res.end('Not found'); } else { const ext = path.extname(filePath); res.writeHead(200, {'Content-Type': mime[ext] || 'application/octet-stream'}); res.end(data); } }); }).listen(8080, ()=>console.log('ValQ Studio is running at http://localhost:8080 (Press Ctrl+C to stop)'));"
-    goto end
-)
+cd /d "%~dp0"
 
-:: Check for Python
+set PORT=8420
+
+REM --- Try Python 3 first (most common) ---
 where python >nul 2>nul
-if %ERRORLEVEL% equ 0 (
-    echo [OK] Python detected. Launching local static server...
-    start "" http://localhost:8080
-    python -m http.server 8080
-    goto end
+if %ERRORLEVEL%==0 (
+    echo Using Python to start a local server on port %PORT%...
+    start "" http://localhost:%PORT%/index.html
+    python -m http.server %PORT%
+    goto :eof
 )
 
-:: Fallback: Open index.html directly in default browser
-echo [INFO] No Node or Python found. Opening index.html directly in browser...
-start "" "%~dp0index.html"
+REM --- Try the "py" launcher (some Windows installs use this instead) ---
+where py >nul 2>nul
+if %ERRORLEVEL%==0 (
+    echo Using Python launcher to start a local server on port %PORT%...
+    start "" http://localhost:%PORT%/index.html
+    py -3 -m http.server %PORT%
+    goto :eof
+)
 
-:end
+REM --- No local server tool found: fall back to opening the file directly ---
+echo Python was not found on this computer.
+echo Opening index.html directly in your default browser instead.
+echo (This app works fine without a local server in most modern browsers.)
+echo.
+start "" "index.html"
+
+echo.
+echo If images or PDF generation don't work when opened this way,
+echo please install Python (https://python.org) and run start.bat again,
+echo or open this folder's index.html in Google Chrome or Microsoft Edge.
+echo.
 pause

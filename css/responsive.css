@@ -1,0 +1,42 @@
+/* =========================================================
+   ValQ Studio — Photo to PDF
+   Responsive rules (tablet / mobile support)
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .settings-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .header-inner { padding: 14px 16px; }
+  .app-main { padding: 16px 16px 48px; gap: 16px; }
+  .card { padding: 18px; }
+
+  .section-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .preview-actions { width: 100%; }
+  .preview-actions .btn { flex: 1; }
+
+  .dropzone { padding: 32px 16px; }
+
+  .image-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .thumb-toolbar { opacity: 1; }
+
+  .settings-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .result-actions { flex-direction: column; }
+  .result-actions .btn { width: 100%; }
+
+  .pdf-preview-frame { height: 320px; }
+}
+
+@media (max-width: 460px) {
+  .brand-tagline { display: none; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .image-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .counter-badge { font-size: 11.5px; }
+}
+
+/* Larger tablets / small desktops keep desktop-first layout intact */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .app-main { padding: 22px 20px 56px; }
+}
