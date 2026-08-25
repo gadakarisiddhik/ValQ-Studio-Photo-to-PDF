@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ValQ Studio Photo to PDF — 100% Offline & High-Speed Converter</title>
+  <meta name="description"
+    content="Professional photo-to-PDF converter by ValQ Studio. Convert up to 1000+ photos to PDF completely offline in your browser with private, high-speed processing." />
+
+  <!-- Modern Stylesheet (Offline & Zero-CDN) -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- ====================================================================
+         App Header Bar
+         ==================================================================== -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-logo">VQ</div>
+        <div class="brand-text">
+          <div class="brand-title">
+            ValQ Studio
+            <span class="brand-badge">Photo to PDF</span>
+          </div>
+          <div class="brand-subtitle">High-Speed Offline Document Creator</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="privacy-badge"
+          title="All processing happens strictly in your browser. Zero data leaves your computer.">
+          <span class="dot"></span>
+          <span>100% Offline &amp; Private</span>
+        </div>
+
+        <button id="shortcutsBtn" class="btn btn-ghost btn-icon-only btn-sm" title="Keyboard Shortcuts &amp; Help">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </button>
+
+        <button id="themeToggleBtn" class="btn btn-ghost btn-icon-only btn-sm" title="Toggle Light/Dark Theme">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         Main Workspace (Gallery Grid & Settings Sidebar)
+         ==================================================================== -->
+    <main class="app-main">
+
+      <!-- Hidden File Input for Multiple Images -->
+      <input type="file" id="fileInput" multiple
+        accept="image/jpeg,image/png,image/webp,image/bmp,image/gif,image/svg+xml" style="display: none;" />
+
+      <!-- Left / Center: Gallery & Queue Section -->
+      <section class="gallery-section" id="gallerySection">
+
+        <!-- Gallery Toolbar -->
+        <div class="gallery-toolbar">
+          <div class="toolbar-group">
+            <div class="toolbar-counter">
+              <span>Queue:</span>
+              <span class="count-pill" id="imageCountPill">0</span>
+              <span class="size-info" id="totalSizeInfo">(0 B)</span>
+            </div>
+
+            <button id="addFilesBtn" class="btn btn-primary btn-sm" title="Add more images to queue">
+              <svg class="icon" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Add Images</span>
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <!-- Bulk Actions -->
+            <button id="selectAllBtn" class="btn btn-secondary btn-sm" title="Select all images">Select All</button>
+            <button id="deselectAllBtn" class="btn btn-ghost btn-sm" title="Deselect all">Deselect</button>
+            <button id="deleteSelectedBtn" class="btn btn-danger-outline btn-sm" title="Delete selected images" disabled
+              style="opacity: 0.5;">
+              <svg class="icon" viewBox="0 0 24 24">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+              <span>Delete</span>
+            </button>
+
+            <div style="width: 1px; height: 20px; background: var(--border-subtle); margin: 0 4px;"></div>
+
+            <!-- Rotate All -->
+            <button id="rotateAllCcwBtn" class="btn btn-secondary btn-sm btn-icon-only" title="Rotate All -90°">
+              <svg class="icon" viewBox="0 0 24 24">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+            </button>
+            <button id="rotateAllCwBtn" class="btn btn-secondary btn-sm btn-icon-only" title="Rotate All +90°">
+              <svg class="icon" viewBox="0 0 24 24">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+            </button>
+
+            <!-- Reverse & Sort -->
+            <button id="reverseOrderBtn" class="btn btn-secondary btn-sm" title="Reverse order">
+              <svg class="icon" viewBox="0 0 24 24">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span>Reverse</span>
+            </button>
+
+            <select id="sortSelect" class="form-select" style="height: 30px; width: 120px; font-size: 11px;"
+              title="Sort images">
+              <option value="" selected disabled>Sort By...</option>
+              <option value="name-asc">Name (A → Z)</option>
+              <option value="name-desc">Name (Z → A)</option>
+              <option value="size-asc">Size (Smallest)</option>
+              <option value="size-desc">Size (Largest)</option>
+              <option value="date-asc">Date (Oldest)</option>
+              <option value="date-desc">Date (Newest)</option>
+            </select>
+
+            <button id="gridDensityBtn" class="btn btn-ghost btn-sm btn-icon-only" title="Toggle Grid Density">
+              <svg class="icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </button>
+
+            <button id="clearAllBtn" class="btn btn-danger-outline btn-sm" title="Clear all images">Clear All</button>
+          </div>
+        </div>
+
+        <!-- Empty Dropzone State -->
+        <div class="dropzone-empty" id="dropzoneEmpty">
+          <div class="dropzone-icon-wrap">
+            <svg class="icon icon-xl" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <div class="dropzone-title">Drop your photos here</div>
+          <div class="dropzone-desc">Drag &amp; drop images anywhere on this workspace, paste from clipboard, or click
+            to browse files from your computer.</div>
+
+          <div class="dropzone-actions">
+            <button class="btn btn-primary" id="emptyBrowseBtn">
+              <svg class="icon" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Browse Images</span>
+            </button>
+          </div>
+
+          <div class="dropzone-formats">
+            <span class="format-pill">JPG / JPEG</span>
+            <span class="format-pill">PNG</span>
+            <span class="format-pill">WEBP</span>
+            <span class="format-pill">BMP</span>
+            <span class="format-pill">GIF</span>
+            <span class="format-pill">Up to 1,000+ Photos</span>
+          </div>
+        </div>
+
+        <!-- Rendered Image Grid -->
+        <div class="gallery-scroll">
+          <div class="gallery-grid" id="galleryGrid" style="display: none;"></div>
+        </div>
+
+      </section>
+
+      <!-- Right: PDF Configuration Sidebar -->
+      <aside class="sidebar-section">
+
+        <div class="sidebar-header">
+          <div class="sidebar-title">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>PDF Settings</span>
+          </div>
+        </div>
+
+        <div class="sidebar-scroll">
+
+          <!-- 1. Page Format & Layout -->
+          <div class="settings-group">
+            <div class="group-title">Page &amp; Orientation</div>
+
+            <div class="setting-row">
+              <label class="setting-label" for="pageSizeSelect">Page Size</label>
+              <select id="pageSizeSelect" class="form-select">
+                <option value="a4" selected>A4 (210 × 297 mm)</option>
+                <option value="a3">A3 (297 × 420 mm)</option>
+                <option value="a5">A5 (148 × 210 mm)</option>
+                <option value="letter">US Letter (8.5 × 11 in)</option>
+                <option value="legal">US Legal (8.5 × 14 in)</option>
+                <option value="tabloid">Tabloid (11 × 17 in)</option>
+                <option value="fit">Fit to Image Size</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label">Orientation</label>
+              <div class="segmented-control" id="orientationGroup">
+                <button type="button" class="segment-btn active" data-value="portrait">Portrait</button>
+                <button type="button" class="segment-btn" data-value="landscape">Landscape</button>
+                <button type="button" class="segment-btn" data-value="auto">Auto Match</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label">Images per Page</label>
+              <div class="segmented-control" id="layoutGroup">
+                <button type="button" class="segment-btn active" data-value="1">1</button>
+                <button type="button" class="segment-btn" data-value="2">2</button>
+                <button type="button" class="segment-btn" data-value="4">4 (2×2)</button>
+                <button type="button" class="segment-btn" data-value="6">6</button>
+                <button type="button" class="segment-btn" data-value="9">9 (3×3)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Image Fit & Margins -->
+          <div class="settings-group">
+            <div class="group-title">Image Fit &amp; Margins</div>
+
+            <div class="setting-row">
+              <label class="setting-label">Fit Mode</label>
+              <div class="segmented-control" id="fitGroup">
+                <button type="button" class="segment-btn active" data-value="fit"
+                  title="Scale to fit, preserve aspect ratio">Fit</button>
+                <button type="button" class="segment-btn" data-value="fill"
+                  title="Stretch to fill printable area">Stretch</button>
+                <button type="button" class="segment-btn" data-value="cover"
+                  title="Fill page and crop borders">Cover</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label">Page Margins</label>
+              <div class="segmented-control" id="marginGroup">
+                <button type="button" class="segment-btn" data-value="none">None</button>
+                <button type="button" class="segment-btn" data-value="small">5mm</button>
+                <button type="button" class="segment-btn active" data-value="standard">10mm</button>
+                <button type="button" class="segment-btn" data-value="large">20mm</button>
+                <button type="button" class="segment-btn" data-value="custom">Custom</button>
+              </div>
+            </div>
+
+            <!-- Custom Margins Input (Hidden by default) -->
+            <div class="margin-inputs-grid" id="customMarginsWrap" style="display: none;">
+              <div class="margin-input-box">
+                <span>Top (mm)</span>
+                <input type="number" id="marginCustomTop" class="form-input" value="10" min="0" max="100" />
+              </div>
+              <div class="margin-input-box">
+                <span>Right (mm)</span>
+                <input type="number" id="marginCustomRight" class="form-input" value="10" min="0" max="100" />
+              </div>
+              <div class="margin-input-box">
+                <span>Bottom (mm)</span>
+                <input type="number" id="marginCustomBottom" class="form-input" value="10" min="0" max="100" />
+              </div>
+              <div class="margin-input-box">
+                <span>Left (mm)</span>
+                <input type="number" id="marginCustomLeft" class="form-input" value="10" min="0" max="100" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Quality & Performance -->
+          <div class="settings-group">
+            <div class="group-title">Quality &amp; Performance</div>
+
+            <div class="setting-row">
+              <label class="setting-label" for="qualitySelect">Image Quality &amp; Compression</label>
+              <select id="qualitySelect" class="form-select">
+                <option value="0.95">High Quality (95% — Crisp)</option>
+                <option value="0.85" selected>Balanced (85% — Recommended)</option>
+                <option value="0.65">Compact (65% — Smallest File Size)</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label" for="maxResSelect">Max Resolution Limit</label>
+              <select id="maxResSelect" class="form-select">
+                <option value="0">Original (No Downscaling)</option>
+                <option value="3840">4K UHD (3840 px)</option>
+                <option value="1920" selected>Full HD (1920 px — Fast for 1000 items)</option>
+                <option value="1280">720p (1280 px — Ultra Light)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4. Header, Footer & Watermark -->
+          <div class="settings-group">
+            <div class="group-title">Header, Footer &amp; Pagination</div>
+
+            <div class="setting-row">
+              <label class="toggle-switch-row">
+                <span class="setting-label">Page Numbers</span>
+                <input type="checkbox" id="pageNumbersToggle" checked style="display: none;" />
+                <div class="toggle-switch"></div>
+              </label>
+            </div>
+
+            <div class="setting-row" id="pageNumberSettingsRow">
+              <div style="display: flex; gap: 8px;">
+                <select id="pageNumberFormatSelect" class="form-select" style="flex: 1;">
+                  <option value="page_of_total" selected>Page X of Y</option>
+                  <option value="simple">X / Y</option>
+                  <option value="page_only">Page X</option>
+                </select>
+                <select id="pageNumberPosSelect" class="form-select" style="flex: 1;">
+                  <option value="bottom_center" selected>Bottom Center</option>
+                  <option value="bottom_right">Bottom Right</option>
+                  <option value="top_right">Top Right</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label" for="headerTextInput">Header Text (Optional)</label>
+              <input type="text" id="headerTextInput" class="form-input"
+                placeholder="e.g. Confidential Project Report" />
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label" for="watermarkTextInput">Watermark (Optional)</label>
+              <input type="text" id="watermarkTextInput" class="form-input" placeholder="e.g. DRAFT or VALQ STUDIO" />
+            </div>
+          </div>
+
+          <!-- 5. Output Filename -->
+          <div class="settings-group">
+            <div class="group-title">Output Document</div>
+
+            <div class="setting-row">
+              <label class="setting-label" for="filenameInput">PDF Filename</label>
+              <div style="display: flex; gap: 6px;">
+                <input type="text" id="filenameInput" class="form-input" value="ValQ_Studio_Document" />
+                <button type="button" id="appendTimestampBtn" class="btn btn-secondary btn-sm"
+                  title="Add Date &amp; Time Stamp">
+                  <span>+ Date</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar Main Generation Trigger -->
+        <div class="sidebar-footer">
+          <button type="button" id="generatePdfBtn" class="btn-generate-main" disabled>
+            <svg class="icon icon-lg" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            <span>Convert to PDF</span>
+            <span id="generatePageCountBadge" style="font-size: 11px; opacity: 0.85; font-weight: normal;"></span>
+          </button>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- ====================================================================
+         App Footer Status Bar
+         ==================================================================== -->
+    <footer class="app-footer">
+      <div class="footer-stats">
+        <div class="footer-stat-item">
+          <span>Images:</span>
+          <strong id="footerImageCount">0</strong>
+        </div>
+        <div class="footer-stat-item">
+          <span>Size:</span>
+          <strong id="footerTotalSize">0 B</strong>
+        </div>
+        <div class="footer-stat-item">
+          <span>Page Format:</span>
+          <strong id="footerPageFormat">A4 • PORTRAIT</strong>
+        </div>
+      </div>
+
+      <div>
+        <span>ValQ Studio &copy; 2026 • Standalone &amp; Private</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ====================================================================
+       Progress Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="progressModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Generating PDF Document</div>
+      </div>
+      <div class="modal-body">
+        <div class="progress-status-box">
+          <div class="progress-pct" id="progressPercentText">0%</div>
+          <div class="progress-stage" id="progressStageText">Processing images...</div>
+        </div>
+
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="progress-stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Page</span>
+            <span class="stat-val" id="progressCurrentPage">0 / 0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Elapsed</span>
+            <span class="stat-val" id="progressElapsed">0s</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ETA</span>
+            <span class="stat-val" id="progressEta">--</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancelProgressBtn" class="btn btn-danger-outline">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Result & PDF Preview Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card modal-result">
+      <div class="modal-header">
+        <div class="modal-title">PDF Created Successfully!</div>
+        <button type="button" class="btn btn-ghost btn-icon-only btn-sm" id="resultModalCloseBtn">
+          <svg class="icon" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="flex: 1; overflow: hidden; padding: 20px;">
+        <div class="result-layout">
+          <!-- PDF Live Preview Frame -->
+          <div class="pdf-preview-pane">
+            <iframe id="resultPreviewFrame" class="pdf-preview-iframe" title="PDF Live Preview"></iframe>
+          </div>
+
+          <!-- Result Details & Download Actions -->
+          <div class="result-info-pane">
+            <div class="result-metrics-card">
+              <div class="group-title" style="margin-bottom: 8px;">Document Summary</div>
+
+              <div class="metric-row">
+                <span class="metric-label">Total Pages</span>
+                <span class="metric-value" id="resultPageCount">0</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">File Size</span>
+                <span class="metric-value" id="resultFileSize">0 B</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Source Images</span>
+                <span class="metric-value" id="resultImageCount">0</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-label">Generation Time</span>
+                <span class="metric-value" id="resultDuration">0s</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button type="button" id="downloadPdfBtn" class="btn btn-primary" style="height: 48px; font-size: 15px;">
+                <svg class="icon icon-lg" viewBox="0 0 24 24">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download PDF File</span>
+              </button>
+
+              <button type="button" id="openNewTabBtn" class="btn btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                <span>Open in Full Browser Tab</span>
+              </button>
+
+              <button type="button" id="createAnotherBtn" class="btn btn-outline">
+                <span>Create Another PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Lightbox / Full Zoom Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="modal-card" style="max-width: 90vw; height: 90vh;">
+      <div class="modal-header">
+        <div class="modal-title" id="lightboxTitle">Image Preview</div>
+        <button type="button" class="btn btn-ghost btn-icon-only btn-sm" id="lightboxCloseBtn">
+          <svg class="icon" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body"
+        style="flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #070a10;">
+        <img id="lightboxImg"
+          style="max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s;"
+          alt="Full image preview" />
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <div id="lightboxSpecs" style="font-size: 12px; color: var(--text-muted);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Confirm Action Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <div class="modal-title" id="confirmModalTitle">Confirm Action</div>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" style="color: var(--text-secondary); line-height: 1.6;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="confirmModalCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmModalActionBtn" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Shortcuts & Help Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="shortcutsModal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title">Keyboard Shortcuts &amp; Tips</div>
+        <button type="button" class="btn btn-ghost btn-icon-only btn-sm" id="shortcutsModalCloseBtn">
+          <svg class="icon" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="gap: 12px;">
+        <div class="metric-row">
+          <span class="metric-label">Open / Browse Images</span>
+          <span class="setting-value-badge">Ctrl + O</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Generate PDF</span>
+          <span class="setting-value-badge">Ctrl + G</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Paste Image from Clipboard</span>
+          <span class="setting-value-badge">Ctrl + V</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Delete Selected Images</span>
+          <span class="setting-value-badge">Delete</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Close Modal / Lightbox</span>
+          <span class="setting-value-badge">Esc</span>
+        </div>
+
+        <div
+          style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+          <strong>Tip:</strong> Drag and drop any image card to quickly reorder pages. Use the Move Up / Move Down or
+          Rotate buttons on each card to fine-tune individual page orientations.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ====================================================================
+       Local Offline JavaScript Libraries & Application Code
+       ==================================================================== -->
+  <script src="js/libs/jspdf.umd.min.js"></script>
+  <script src="js/libs/pdf-lib.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/pdf-engine.js"></script>
+  <script src="js/image-manager.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
